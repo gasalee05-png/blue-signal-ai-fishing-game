@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071b37" />
+  <title>BLUE SIGNAL | AI 어장 탐사</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="처음으로"><span>◒</span> BLUE SIGNAL</a>
+      <div class="header-status"><span class="live-dot"></span> SATELLITE LINK ACTIVE</div>
+      <button class="sound-btn" id="soundBtn" aria-label="효과음 켜기 또는 끄기">♬</button>
+    </header>
+
+    <main id="game" class="game" aria-live="polite">
+      <section id="landingScreen" class="screen landing-screen">
+        <div class="hero-copy">
+          <p class="eyebrow">AI OCEAN INTELLIGENCE SIMULATION</p>
+          <h1>파도를 읽고,<br /><em>황금 어장</em>을 찾아라.</h1>
+          <p class="hero-description">위성 해수 데이터와 AI 예측을 활용해 6일 동안 최고의 어장을 탐사하세요. 연료는 한정되어 있고, 바다는 매일 달라집니다.</p>
+          <div class="name-row">
+            <label for="captainName">선장 호출명</label>
+            <input id="captainName" maxlength="12" placeholder="예: 바다탐험가" value="선장" />
+          </div>
+          <button class="primary-btn large" id="startBtn">탐사 시작 <span>→</span></button>
+          <button class="text-btn" id="howToBtn">게임 방법 보기</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="moon"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+          <div class="signal-ring ring-1"></div><div class="signal-ring ring-2"></div>
+          <div class="boat">⛵</div>
+          <div class="wave wave-1"></div><div class="wave wave-2"></div><div class="wave wave-3"></div>
+          <p>AI FORECAST<br /><strong>94.2%</strong> ACCURACY</p>
+        </div>
+      </section>
+
+      <section id="tutorialScreen" class="screen modal-screen hidden">
+        <div class="modal-card tutorial-card">
+          <button class="close-btn" data-close="tutorialScreen">×</button>
+          <p class="eyebrow">HOW TO PLAY</p><h2>바다의 신호를 해독하세요</h2>
+          <div class="steps">
+            <article><b>01</b><span>매일 제공되는 수온·해류·날씨와 AI 분석을 확인합니다.</span></article>
+            <article><b>02</b><span>지도에서 어장을 한 곳 선택해 출항합니다. 멀수록 연료가 더 듭니다.</span></article>
+            <article><b>03</b><span>AI 신뢰도와 판단력으로 어획량을 높이고, 6일 뒤 최고 점수를 노리세요.</span></article>
+          </div>
+          <button class="primary-btn" data-close="tutorialScreen">알겠습니다</button>
+        </div>
+      </section>
+
+      <section id="playScreen" class="screen play-screen hidden">
+        <div class="game-head">
+          <div><p class="eyebrow" id="dayLabel">DAY 1 / 6</p><h2 id="greeting">선장님, 좋은 항해 되세요.</h2></div>
+          <div class="score-box"><small>현재 수익</small><strong id="money">₩0</strong></div>
+        </div>
+        <div class="dashboard">
+          <article class="condition-card"><span>SEA SURFACE TEMP.</span><strong id="tempValue">18.4°C</strong><small id="tempDetail">평년보다 +0.7°C</small></article>
+          <article class="condition-card"><span>CURRENT</span><strong id="currentValue">↗ 2.1kn</strong><small id="currentDetail">북동 방향</small></article>
+          <article class="condition-card weather"><span>WEATHER</span><strong id="weatherValue">☀ 맑음</strong><small id="weatherDetail">출항 적합</small></article>
+          <article class="condition-card fuel"><span>FUEL</span><strong id="fuelValue">100%</strong><div class="fuel-bar"><i id="fuelBar"></i></div></article>
+        </div>
+        <section class="analysis-panel">
+          <div class="ai-badge">AI</div><div><p>BLUE SIGNAL 분석 브리핑</p><strong id="aiMessage">위성 데이터 동기화 중…</strong></div><span class="confidence" id="confidence">신뢰도 92%</span>
+        </section>
+        <div class="map-layout">
+          <section class="map-panel">
+            <div class="map-top"><div><p class="eyebrow">PREDICTION MAP</p><h3>동해 탐사 해역</h3></div><div class="legend"><span class="high"></span>높음 <span class="medium"></span>보통 <span class="low"></span>낮음</div></div>
+            <div id="oceanMap" class="ocean-map" role="group" aria-label="어장 예측 지도"></div>
+            <p class="map-tip">원 안의 AI 예측 확률을 비교해 목적지를 선택하세요.</p>
+          </section>
+          <aside class="choice-panel">
+            <p class="eyebrow">YOUR ROUTE</p><h3 id="chosenName">어장을 선택하세요</h3>
+            <div class="route-data"><span>AI 예측</span><strong id="chosenChance">—</strong></div>
+            <div class="route-data"><span>예상 연료</span><strong id="chosenFuel">—</strong></div>
+            <div class="route-data"><span>주요 어종</span><strong id="chosenFish">—</strong></div>
+            <button id="sailBtn" class="primary-btn sail-btn" disabled>출항하기 <span>→</span></button>
+            <p class="choice-note">AI는 힌트입니다. 최종 결정은 선장의 몫입니다.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen modal-screen hidden">
+        <div class="modal-card result-card">
+          <div id="resultIcon" class="result-icon">🐟</div><p class="eyebrow" id="resultEyebrow">TODAY'S CATCH</p>
+          <h2 id="resultTitle">성공적인 조업!</h2><p id="resultText">좋은 판단이었습니다.</p>
+          <div class="catch-number"><strong id="catchAmount">0kg</strong><span id="catchRevenue">+₩0</span></div>
+          <div class="result-meter"><span>AI 추천 정확도</span><div><i id="accuracyBar"></i></div><b id="accuracyText">0%</b></div>
+          <button id="nextDayBtn" class="primary-btn">다음 날로 <span>→</span></button>
+        </div>
+      </section>
+
+      <section id="finalScreen" class="screen modal-screen hidden">
+        <div class="modal-card final-card">
+          <p class="eyebrow">MISSION COMPLETE</p><div class="trophy">🏆</div><h2 id="finalRank">전설의 항해사</h2>
+          <p><span id="finalName">선장</span>님의 6일간 탐사가 끝났습니다.</p>
+          <div class="final-score"><small>최종 수익</small><strong id="finalMoney">₩0</strong><span id="finalStats">총 어획 0kg · 평균 AI 신뢰도 0%</span></div>
+          <div class="ranking"><div class="ranking-title"><span>LOCAL CAPTAIN LOG</span><button id="resetRank">기록 초기화</button></div><ol id="rankingList"></ol></div>
+          <button id="restartBtn" class="primary-btn">새 탐사 시작 <span>↻</span></button>
+          <button id="shareBtn" class="text-btn share">결과 공유하기</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
